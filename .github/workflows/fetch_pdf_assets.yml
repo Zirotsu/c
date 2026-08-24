@@ -1,0 +1,27 @@
+name: Fetch PDF assets
+
+on:
+  push:
+    paths:
+      - '.github/workflows/fetch_pdf_assets.yml'
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download original technical images
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p assets
+          curl -fL --retry 3 --user-agent 'Mozilla/5.0' 'https://imgv2-1-f.scribdassets.com/img/document/704676575/original/bd0bc03be2/1?v=1' -o assets/hyundai_gds_d4ha_sd313-68.jpg
+          curl -fL --retry 3 --user-agent 'Mozilla/5.0' 'https://rotkee.com/image/cache/catalog/defect/image-defect-16373-n3e17F6mpHnNHJWXIIosCHtXcLJFZxAY-1156x700.png' -o assets/d4ha_ckp_cmp_good_timing.png
+          file assets/*
+          ls -lh assets
+      - name: Upload original images
+        uses: actions/upload-artifact@v4
+        with:
+          name: santa-fe-d4ha-original-assets
+          path: assets/
+          if-no-files-found: error
+          retention-days: 1
