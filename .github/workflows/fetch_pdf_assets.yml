@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - '.github/workflows/fetch_pdf_assets.yml'
+  pull_request:
+    paths:
+      - 'trigger_pdf_asset_fetch.txt'
 
 jobs:
   fetch:
